@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Report an HFS+ or HFSX volume header cut before its version as truncated.
+
 - Report an Electron executable that ends inside its fuse sentinel as a truncated fuse wire.
 
 - Keep the Aegis demo interactive while translations load and refresh labels on results already displayed. [#21412](https://github.com/morluto/rea/pull/21412). Thanks @XiaoBinGan.
@@ -233,6 +235,8 @@
 - Ignore resource URLs used only in CSS media and container conditions. [#21613](https://github.com/morluto/rea/pull/21613). Thanks @XiaoBinGan.
 
 - Check quoted CSS `image()` sources for missing website assets and external links. [#21690](https://github.com/morluto/rea/pull/21690). Thanks @XiaoBinGan.
+
+- Report missing or invalid HTML popover targets during local website verification. [#21739](https://github.com/morluto/rea/pull/21739). Thanks @2SinceJuly.
 
 - Use portable CI for Lua bytecode changes and select macOS when affected tests need it.
 
