@@ -252,6 +252,8 @@
 
 - Resolve responsive image sources and their figure translations on localized website pages. [#21281](https://github.com/morluto/rea/pull/21281). Thanks @XiaoBinGan.
 
+- Keep local CSS images reachable on translated website pages and require translations for the figures they use. [#21732](https://github.com/morluto/rea/pull/21732). Thanks @XiaoBinGan.
+
 - Match alternate-language tags case-insensitively when verifying website links. [#21494](https://github.com/morluto/rea/pull/21494). Thanks @2SinceJuly.
 
 - Verify local asset links inside SVG style attributes. [#21396](https://github.com/morluto/rea/pull/21396). Thanks @2SinceJuly.
@@ -458,6 +460,10 @@
 
 ### Fixes
 
+- Refuse a request that cannot fit the whole investigation retention allowance, even in an empty investigation, as not retryable (`change_first`), naming smaller requests (such as `semantic_analysis` `structure-only`) or a larger process heap, instead of offering a same-call retry that cannot succeed.
+
+- Explain the investigation retention allowance when it is exhausted: how it is sized from the REA process heap at session start, that `reset_investigation` keeps it and runtime settings such as `delivery.cli_retained_evidence_bytes` do not change it, where `binary_session` reports it, and how a larger heap at the next start raises it.
+
 - Skip portable test report processing after CI setup fails and keep reports from tests that ran.
 
 - Keep changed file names on one line in the CI lane summary while preserving the original paths in structured output. [#21680](https://github.com/morluto/rea/pull/21680). Thanks @XiaoBinGan.
@@ -571,6 +577,8 @@
 - Reject a contributor snapshot when GitHub commit-page metadata shows missing history. [#21514](https://github.com/morluto/rea/pull/21514). Thanks @ShuaixinHuang.
 
 - Verify main-branch GitHub raw download links against repository files during offline website checks. [#21233](https://github.com/morluto/rea/pull/21233). Thanks @XiaoBinGan.
+
+- Keep directory paths from passing GitHub file link verification. [#21740](https://github.com/morluto/rea/pull/21740). Thanks @2SinceJuly.
 
 - Check raw download links on github.com against GitHub file metadata during external link audits. [#21539](https://github.com/morluto/rea/pull/21539). Thanks @2SinceJuly.
 
@@ -947,6 +955,8 @@
 - Report incomplete MSBAML headers as truncated and show the available and required byte counts. [#20995](https://github.com/morluto/rea/pull/20995). Thanks @XiaoBinGan.
 
 - Skip content-format probes for confirmed empty archive members and reuse path classifications when assigning member roles.
+
+- Seed launched browser popups before their first script through coordinated startup ordering, count a popup as covered only once it is instrumented before resuming, scope the initial-document seed exemption to that document, and retain initialization when named blank windows are reused across origins. Retain protocol identities when storage initialization fails. [#19368](https://github.com/morluto/rea/pull/19368). Thanks @imawais004.
 
 - Derive Windows shortcut target extensions with the recorded path's Win32 or verbatim namespace, preserving opaque ANSI path evidence and uncertainty for ambiguous drive/URI spellings. [#10280](https://github.com/morluto/rea/pull/10280). Thanks @XiaoBinGan.
 
